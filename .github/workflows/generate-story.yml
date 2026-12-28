@@ -1,11 +1,16 @@
+
 name: Generate YouTube Story
 
 on:
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   generate:
     runs-on: ubuntu-latest
+
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -18,6 +23,7 @@ jobs:
       - name: Generate story
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: gemini-3.8-flash
         run: python generate_story.py
 
       - name: Save story
@@ -25,3 +31,6 @@ jobs:
         with:
           name: generated-youtube-story
           path: output/story.json
+          if-no-files-found: error
+          retention-days: 7
+          
