@@ -4,15 +4,11 @@ name: Generate YouTube Story
 on:
   workflow_dispatch:
 
-permissions:
-  contents: read
-
 jobs:
   generate:
     runs-on: ubuntu-latest
-
     steps:
-      - name: Get repository files
+      - name: Checkout
         uses: actions/checkout@v4
 
       - name: Setup Python
@@ -20,15 +16,13 @@ jobs:
         with:
           python-version: "3.11"
 
-      - name: Generate story with Gemini
+      - name: Generate story
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: python generate_story.py
 
-      - name: Save generated story
+      - name: Save story
         uses: actions/upload-artifact@v4
         with:
           name: generated-youtube-story
           path: output/story.json
-          if-no-files-found: error
-          
