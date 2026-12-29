@@ -30,6 +30,7 @@ jobs:
 
       - name: Install Video Tools
         run: |
+          python -m pip install --upgrade Pillow
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-noto-core
 
