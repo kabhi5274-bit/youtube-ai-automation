@@ -24,23 +24,31 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: gemini-3.8-flash
-        run: python generate_story.py
-        
+        run: |
+          mkdir -p output
+          python generate_story.py
+
       - name: Install Video Tools
         run: |
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-noto-core
 
       - name: Generate Cartoon Video
-        run: python generate_video.py
-        
-      - name: Save story
+        run: |
+          python generate_video.py
+
+      - name: Check Generated Files
+        run: |
+          echo "Checking output files..."
+          ls -lah output/
+          find output -maxdepth 2 -type f
+
+      - name: Save Generated Files
         uses: actions/upload-artifact@v4
         with:
           name: generated-youtube-story
           path: |
-            output/story.json
+            output/
             generate_video.py
           if-no-files-found: error
           retention-days: 7
-          
