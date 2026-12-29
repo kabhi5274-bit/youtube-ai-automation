@@ -121,7 +121,7 @@ for attempt in range(MAX_RETRIES):
 
         with urllib.request.urlopen(
             request,
-            timeout=120
+            timeout=300
         ) as response:
 
             result = json.loads(
